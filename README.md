@@ -1,5 +1,15 @@
 # Check CSV for duplicate & conflicting emails before HubSpot import
 
+Client-side CSV preflight before HubSpot / Mailchimp / Klaviyo import — catch duplicate and conflicting emails before they become duplicate contacts.
+
+**Try in browser (zero upload):** https://email.newkwlab.com/csv-import-preflight/
+
+| Check | This CLI / browser preflight | Full EmailCheck |
+|---|---|---|
+| Duplicate & conflicting rows | Yes, locally | Yes |
+| Typo / disposable / catch-all signals | No | Yes |
+| Data leaves your machine | No | API call |
+
 Zero-dependency CLI. Run it in 10 seconds:
 
     npx csv-import-preflight --sample
