@@ -12,8 +12,8 @@ Client-side CSV preflight before HubSpot / Mailchimp / Klaviyo import — catch 
 
 Zero-dependency CLI. Run it in 10 seconds:
 
-    npx csv-import-preflight --sample
-    npx csv-import-preflight your-list.csv
+    npx github:binbin7418-dotcom/csv-import-preflight --sample
+    npx github:binbin7418-dotcom/csv-import-preflight your-list.csv
 
 It reports row count, unique emails, duplicates and conflicting rows for the same email. For typo, disposable-domain and catch-all checks, use the free web version: https://email.newkwlab.com/csv-import-preflight/
 
