@@ -1,0 +1,1 @@
+{"name":"csv-import-preflight","version":"0.1.0","description":"Check CSV for duplicate & conflicting emails before HubSpot import","bin":{"csv-import-preflight":"cli.js"},"license":"MIT","keywords":["csv","hubspot","email","dedupe"]}
