@@ -1,0 +1,44 @@
+name: CSV Import Preflight
+description: Check a CSV file before import for row counts, unique IDs, duplicates and conflicting records.
+author: binbin7418-dotcom
+
+inputs:
+  csv-path:
+    description: Path to the CSV file to check, relative to the workspace.
+    required: true
+  fail-on-duplicates:
+    description: Fail the step when duplicate or conflicting records are found.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Run CSV import preflight
+      shell: bash
+      env:
+        CSV_PATH: ${{ inputs.csv-path }}
+        FAIL_ON_DUPLICATES: ${{ inputs.fail-on-duplicates }}
+      run: |
+        set -o pipefail
+        output="$(node "$GITHUB_ACTION_PATH/cli.js" "$CSV_PATH")"
+        printf '%s\n' "$output"
+        if [ "$FAIL_ON_DUPLICATES" = "true" ]; then
+          duplicates="$(printf '%s\n' "$output" | sed -n 's/^Duplicates:[[:space:]]*//p' | head -n 1)"
+          conflicting="$(printf '%s\n' "$output" | sed -n 's/^Conflicting[^:]*:[[:space:]]*//p' | head -n 1)"
+          duplicates="${duplicates:-0}"
+          conflicting="${conflicting:-0}"
+          if [ "$duplicates" -gt 0 ] || [ "$conflicting" -gt 0 ]; then
+            echo "::error::CSV preflight found $duplicates duplicate(s) and $conflicting conflicting record(s)."
+            exit 1
+          fi
+        fi
+
+branding:
+  icon: check-circle
+  color: green
